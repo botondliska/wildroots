@@ -26,17 +26,20 @@ public class WildRootsGUI {
         menuPanel.setBackground(new Color(0,0,0,0));
         menuPanel.setOpaque(false);
         JButton newGameButton = createImageButton("resources/start_game.png");
+        JButton continueButton = createImageButton("resources/continue.png");
         JButton settingsButton = createImageButton("resources/settings.png");
-        //JButton exitButton = createImageButton("resources/exit.png");
+        JButton exitButton = createImageButton("resources/exit.png");
 
         // Gombok eseménykezelője
         newGameButton.addActionListener(e -> startNewGame());
+        continueButton.addActionListener(e -> continueGame());
         settingsButton.addActionListener(e -> settings());
-        //exitButton.addActionListener(e -> System.exit(0));
+        exitButton.addActionListener(e -> System.exit(0));
 
         menuPanel.add(newGameButton);
+        menuPanel.add(continueButton);
         menuPanel.add(settingsButton);
-        //menuPanel.add(exitButton);
+        menuPanel.add(exitButton);
 
 
         frame.getContentPane().add(menuPanel, BorderLayout.SOUTH); // Gombokat a képernyő aljára helyezzük
@@ -66,6 +69,11 @@ public class WildRootsGUI {
     private void startNewGame() {
         System.out.println("New Game started!");
         // Itt lehet majd a játék kezdéséhez szükséges funkciókat hozzáadni
+    }
+
+    private void continueGame() {
+        System.out.println("Game continued");
+        // Itt lehet majd a játék betöltéséhez szükséges funkciókat hozzáadni
     }
 
     private void settings() {
