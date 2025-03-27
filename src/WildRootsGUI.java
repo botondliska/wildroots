@@ -89,7 +89,7 @@ public class WildRootsGUI {
     private void startNewGame() {
         frame.getContentPane().removeAll();
 
-        GamePanel gamePanel = new GamePanel();
+        GamePanel gamePanel = new GamePanel(frame);
         frame.getContentPane().add(gamePanel);
 
         frame.revalidate();

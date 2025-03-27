@@ -4,8 +4,10 @@ import java.awt.*;
 public class GamePanel extends JPanel {
 
     private JLabel moneyLabel;
+    private Frame frame;
 
-    public GamePanel() {
+    public GamePanel(Frame f) {
+        frame = f;
         setLayout(new BorderLayout());
 
         GameGridPanel gridPanel = new GameGridPanel();
@@ -41,7 +43,16 @@ public class GamePanel extends JPanel {
 
         add(topBar, BorderLayout.NORTH);
 
-        settingsButton.addActionListener(e -> System.out.println("Beállítások megnyitása"));
+        settingsButton.addActionListener(e -> openSettings());
+    }
+
+    private void openSettings(){
+        System.out.println("open settings");
+        removeAll();
+        SettingsPanel settingsPanel = new SettingsPanel();
+        add(settingsPanel, BorderLayout.CENTER);
+        frame.revalidate();
+        frame.repaint();
     }
 
     private JButton createImageButton(String imagePath, int width, int height) {
