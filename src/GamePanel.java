@@ -1,0 +1,62 @@
+import javax.swing.*;
+import java.awt.*;
+
+public class GamePanel extends JPanel {
+
+    private JLabel moneyLabel;
+
+    public GamePanel() {
+        setLayout(new BorderLayout());
+
+        GameGridPanel gridPanel = new GameGridPanel();
+        add(gridPanel);
+
+        BottomBarPanel bottomBar = new BottomBarPanel();
+        add(bottomBar, BorderLayout.SOUTH);
+
+        JPanel topBar = new JPanel(new BorderLayout());
+        topBar.setOpaque(false);
+        topBar.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 30));
+
+        JButton settingsButton = createImageButton("resources/settings_button.png", 72, 72);
+        topBar.add(settingsButton, BorderLayout.WEST);
+
+        JPanel moneyPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0)); // középre
+        moneyPanel.setOpaque(false);
+
+        JLabel coinIcon = new JLabel(new ImageIcon(
+                new ImageIcon(getClass().getResource("resources/coin.png"))
+                        .getImage().getScaledInstance(72, 72, Image.SCALE_SMOOTH)));
+
+        moneyLabel = new JLabel("10000");
+        moneyLabel.setFont(new Font("Arial", Font.BOLD, 72));
+        moneyLabel.setForeground(Color.BLACK);
+
+        moneyPanel.add(coinIcon);
+        moneyPanel.add(moneyLabel);
+        topBar.add(moneyPanel, BorderLayout.CENTER);
+
+        MoodPanel moodPanel = new MoodPanel();
+        topBar.add(moodPanel, BorderLayout.EAST);
+
+        add(topBar, BorderLayout.NORTH);
+
+        settingsButton.addActionListener(e -> System.out.println("Beállítások megnyitása"));
+    }
+
+    private JButton createImageButton(String imagePath, int width, int height) {
+        ImageIcon icon = new ImageIcon(getClass().getResource(imagePath));
+        Image img = icon.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH);
+        JButton button = new JButton(new ImageIcon(img));
+        button.setPreferredSize(new Dimension(width, height));
+        button.setBorderPainted(false);
+        button.setContentAreaFilled(false);
+        button.setFocusPainted(false);
+        button.setOpaque(false);
+        return button;
+    }
+
+    public void setMoney(int amount) {
+        moneyLabel.setText(String.valueOf(amount));
+    }
+}
