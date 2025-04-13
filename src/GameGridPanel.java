@@ -1,5 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.*;
+import Animals.Animal;
 
 public class GameGridPanel extends JPanel {
 
@@ -11,10 +13,27 @@ public class GameGridPanel extends JPanel {
     public static final int WIDTH = CELL_SIZE * COLS;
     public static final int HEIGHT = CELL_SIZE * ROWS;
 
+    private final Animal[][] animals = new ImageIcon[ROWS][COLS];
+
     public GameGridPanel() {
         setPreferredSize(new Dimension(WIDTH, HEIGHT));
         background = new ImageIcon(getClass().getResource("resources/game_field_background.png")).getImage();
         setOpaque(false);
+
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                if (GameEngine.selectedItem == null) return;
+
+                int col = e.getX() / CELL_SIZE;
+                int row = e.getY() / CELL_SIZE;
+
+                animals[row][col] = GameEngine.selectedItem;
+                repaint();
+                GameEngine.selectedItem = null;
+            }
+        });
+
     }
 
     @Override
@@ -30,5 +49,14 @@ public class GameGridPanel extends JPanel {
         for (int j = 0; j <= ROWS; j++) {
             g.drawLine(0, j * CELL_SIZE, COLS * CELL_SIZE, j * CELL_SIZE);
         }
+        for (int row = 0; row < ROWS; row++) {
+            for (int col = 0; col < COLS; col++) {
+                if (placedIcons[row][col] != null) {
+                    g.drawImage(placedIcons[row][col].getImage(),
+                            col * CELL_SIZE, row * CELL_SIZE, CELL_SIZE, CELL_SIZE, this);
+                }
+            }
+        }
+
     }
 }

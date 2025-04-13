@@ -9,4 +9,3 @@ public interface Animal {
     public void searchForFood();
     public void move();
 }
-

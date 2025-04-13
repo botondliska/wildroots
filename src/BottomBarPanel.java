@@ -1,7 +1,10 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.*;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import Animals.*;
+
 
 public class BottomBarPanel extends JPanel {
 
@@ -40,6 +43,14 @@ public class BottomBarPanel extends JPanel {
         Image scaledImage = icon.getImage().getScaledInstance(96, 96, Image.SCALE_SMOOTH);
         JLabel iconLabel = new JLabel(new ImageIcon(scaledImage));
         iconLabel.setHorizontalAlignment(SwingConstants.CENTER);
+
+        iconLabel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                GameEngine.selectedItem = new Animal();
+            }
+        });
+
 
         JLabel priceLabel = new JLabel(String.valueOf(price));
         priceLabel.setHorizontalAlignment(SwingConstants.CENTER);
