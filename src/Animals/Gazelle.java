@@ -8,8 +8,14 @@ public class Gazelle extends Herbivore{
 
     }
     //public void interact(Tile t){}
-    public void eat(){}
+    public void eat(){
+
+    }
     public void update(){}
-    public void move(){}
+    public void move(){
+        if(this.alpha){
+
+        }
+    }
     public void searchForFood(){}
 }

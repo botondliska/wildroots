@@ -1,6 +1,7 @@
 package Animals;
 
 import java.awt.*;
+import java.util.Random;
 
 public abstract class Carnivore {
     private Point position;
@@ -10,6 +11,7 @@ public abstract class Carnivore {
     private int health;
     private int hunger;
     private int thirst;
+    private boolean alpha;
     public Carnivore(int id,int price){
         this.id = id;
         this.age = 0;
@@ -17,6 +19,8 @@ public abstract class Carnivore {
         this.health = 100;
         this.hunger = 0;
         this.thirst = 0;
+        Random r = new Random();
+        this.alpha = r.nextInt() % 7 == 0;
     }
     public abstract void interact();
     public abstract void update();
