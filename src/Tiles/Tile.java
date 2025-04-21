@@ -12,5 +12,6 @@ public abstract class Tile {
         this.Price = Price;
         this.Age = 0;
     }
+    public Point getPosition(){return Position;}
     abstract void interact(Animals.Animal a);
 }

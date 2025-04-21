@@ -6,6 +6,6 @@ public interface Animal {
     //public void interact(Animal a);
     //public void interact(Tile t);
     public void eat();
-    public void searchForFood();
+    public Point searchForFood();
     public void move();
 }
