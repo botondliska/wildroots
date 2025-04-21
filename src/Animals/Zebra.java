@@ -1,5 +1,5 @@
 package Animals;
 
-public class Zebra {
+public class Zebra extends Herbivore {
 
 }
