@@ -47,7 +47,7 @@ public class BottomBarPanel extends JPanel {
         iconLabel.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                //GameEngine.selectedItem = new Zebra();
+                Game.GameEngine.selectedItem = new Gazelle(0,);
             }
         });
 
