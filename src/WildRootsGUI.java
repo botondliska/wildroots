@@ -4,7 +4,7 @@ import java.awt.*;
 public class WildRootsGUI {
     private JFrame frame;
     private JLabel backgroundLabel;
-    private GameEngine gameArea;
+    private Game.GameEngine gameArea;
     private JPanel menuPanel;
 
     public WildRootsGUI() {
@@ -14,7 +14,7 @@ public class WildRootsGUI {
         frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
         frame.setUndecorated(true);
 
-        gameArea = new GameEngine();
+        gameArea = new Game.GameEngine();
         frame.getContentPane().add(gameArea);
         frame.getContentPane().setBackground(new Color(0,0,0,0));
         setCustomCursor();
