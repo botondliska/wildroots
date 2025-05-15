@@ -1,3 +1,4 @@
+package Game;
 import javax.swing.*;
 import java.awt.*;
 
@@ -97,9 +98,10 @@ public class WildRootsGUI {
     private void startNewGame() {
         frame.getContentPane().removeAll();
 
-        gameEngine = new Game.GameEngine();
+        gameEngine = new GameEngine();
 
         GamePanel gamePanel = new GamePanel(frame,gameEngine);
+        gameEngine.setGamePanel(gamePanel);
         frame.getContentPane().add(gamePanel);
 
         frame.revalidate();

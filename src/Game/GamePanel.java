@@ -14,6 +14,7 @@ public class GamePanel extends JPanel {
         setLayout(new BorderLayout());
 
         GameGridPanel gridPanel = new GameGridPanel(gameEngine);
+        gameEngine.setGridPanel(gridPanel);
         add(gridPanel, BorderLayout.CENTER);
 
         BottomBarPanel bottomBar = new BottomBarPanel(gameEngine);
@@ -42,6 +43,7 @@ public class GamePanel extends JPanel {
         topBar.add(moneyPanel, BorderLayout.CENTER);
 
         MoodPanel moodPanel = new MoodPanel();
+        gameEngine.setMoodPanel(moodPanel);
         topBar.add(moodPanel, BorderLayout.EAST);
 
         add(topBar, BorderLayout.NORTH);

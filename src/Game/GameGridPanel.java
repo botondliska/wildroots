@@ -3,7 +3,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import Animals.Animal;
-import Game.GameEngine;
+import Tiles.*;
 
 public class GameGridPanel extends JPanel {
 
@@ -30,11 +30,30 @@ public class GameGridPanel extends JPanel {
                 int col = e.getX() / CELL_SIZE;
                 int row = e.getY() / CELL_SIZE;
 
-                if (selected instanceof Tiles.Tile tile) {
-                    tile.setPosition(new Point(col, row));
+                if (selected instanceof Jeep jeep) {
+                    Object tile = gameEngine.getGrid()[row][col];
+                    if (!(tile instanceof Road)) {
+                        return;
+                    }
+
+                    Point p = new Point(col, row);
+                    jeep.setPosition(p);
+                    jeep.setDirection(Direction.RIGHT);
+                    gameEngine.addJeep(jeep);
+
+                    // Ne tedd be a grid-be!
+                    gameEngine.setSelectedItem(null);
+                    repaint();
+                    return;
                 }
 
-                gameEngine.getGrid()[row][col] = selected;
+
+
+                if (selected instanceof Tiles.Tile tile) {
+                    tile.setPosition(new Point(col, row));
+                    gameEngine.getGrid()[row][col] = selected;
+                }
+
 
                 if (selected instanceof Animal animal) {
                     animal.setPosition(new Point(col, row));
@@ -76,6 +95,18 @@ public class GameGridPanel extends JPanel {
                 }
             }
         }
+
+        for (Jeep jeep : gameEngine.getJeeps()) {
+            Point pos = jeep.getPosition();
+            if (pos != null) {
+                String imagePath = getImagePathForObject(jeep);
+                if (imagePath != null) {
+                    ImageIcon icon = ImageCache.getScaledIcon(imagePath);
+                    icon.paintIcon(this, g, pos.x * CELL_SIZE, pos.y * CELL_SIZE);
+                }
+            }
+        }
+
         for (Animal animal : gameEngine.getAnimals()) {
             Point pos = animal.getPosition();
             if (pos == null) continue;
