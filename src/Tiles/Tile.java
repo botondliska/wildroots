@@ -10,6 +10,10 @@ public abstract class Tile {
         return type;
     }
 
+    public void setPosition(Point position) {
+        this.position = position;
+    }
+
     public Point getPosition() {
         return position;
     }

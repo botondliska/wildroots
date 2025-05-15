@@ -11,6 +11,7 @@ public class GameEngine extends JPanel {
     private ArrayList<Animal> animals = new ArrayList<>();
     private GameTimeManager timeManager;
     private final Object[][] grid = new Object[13][32];
+    private GameGridPanel gameGridPanel;
 
     public GameEngine() {
         super();
@@ -21,12 +22,21 @@ public class GameEngine extends JPanel {
         timeManager.start();
     }
 
+    public void setGridPanel(GameGridPanel panel) {
+        this.gameGridPanel = panel;
+    }
+
     private void tick() {
         System.out.println("tick");
         for (Animal animal : animals) {
             animal.onTick();
         }
+
+        if (gameGridPanel != null) {
+            gameGridPanel.repaint();
+        }
     }
+
 
     public void setSpeed(GameTimeManager.Speed speed) {
         timeManager.setSpeed(speed);

@@ -1,3 +1,4 @@
+package Game;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -15,8 +16,6 @@ public class GameGridPanel extends JPanel {
     public static final int HEIGHT = CELL_SIZE * ROWS;
     private final GameEngine gameEngine;
 
-    private final Object[][] tiles = new Object[ROWS][COLS];
-
     public GameGridPanel(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
         setPreferredSize(new Dimension(WIDTH, HEIGHT));
@@ -31,22 +30,20 @@ public class GameGridPanel extends JPanel {
                 int col = e.getX() / CELL_SIZE;
                 int row = e.getY() / CELL_SIZE;
 
-                tiles[row][col] = selected;
+                if (selected instanceof Tiles.Tile tile) {
+                    tile.setPosition(new Point(col, row));
+                }
+
+                gameEngine.getGrid()[row][col] = selected;
 
                 if (selected instanceof Animal animal) {
+                    animal.setPosition(new Point(col, row));
+                    animal.setEngine(gameEngine);
                     gameEngine.addAnimal(animal);
                 }
 
                 gameEngine.setSelectedItem(null);
                 repaint();
-
-                if(gameEngine.getSelectedItem() instanceof Animal animal) {
-                    animal.setEngine(gameEngine);
-                    animal.setPosition(new Point(col, row));
-                    gameEngine.addAnimal(animal);
-
-                }
-                gameEngine.setSelectedItem(null);
             }
         });
 
@@ -67,7 +64,7 @@ public class GameGridPanel extends JPanel {
 
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLS; col++) {
-                Object obj = tiles[row][col];
+                Object obj = gameEngine.getGrid()[row][col];
                 if (obj != null) {
                     String imagePath = getImagePathForObject(obj);
                     if (imagePath != null) {

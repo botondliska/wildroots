@@ -17,7 +17,9 @@ public abstract class Animal {
 
     protected void moveTo(Point target) {
         this.target = target;
+        System.out.println(name + " célba tart: " + target);
     }
+
 
     protected void stepTowardTarget() {
         if (position == null || target == null) return;
@@ -71,6 +73,8 @@ public abstract class Animal {
     }
 
     public void onTick() {
+        System.out.println(name + " pozíciója: " + position);
+        System.out.println(name + " TICK - hunger: " + hunger + ", thirst: " + thirst);
         hunger++;
         thirst++;
         age++;
@@ -88,6 +92,7 @@ public abstract class Animal {
         if (gameEngine == null || position == null) return;
 
         Point water = findNearestWater(position.y, position.x);
+        System.out.println("viz: " + water);
         if (water != null) {
             System.out.println(name + " vízhez tart: " + water);
             moveTo(water);
@@ -97,16 +102,21 @@ public abstract class Animal {
     public Point findNearestWater(int row, int col) {
         Point nearest = null;
         int minDist = Integer.MAX_VALUE;
-        for (Object a : gameEngine.getGrid()) {
-            if (a instanceof Water) {
-                Point pos = ((Tile) a).getPosition();
-                int dist = Math.abs(row - pos.y) + Math.abs(col - pos.x);
-                if (dist < minDist) {
-                    minDist = dist;
-                    nearest = pos;
+        Object[][] grid = gameEngine.getGrid();
+
+        for (int r = 0; r < grid.length; r++) {
+            for (int c = 0; c < grid[0].length; c++) {
+                Object obj = grid[r][c];
+                if (obj instanceof Water) {
+                    int dist = Math.abs(row - r) + Math.abs(col - c);
+                    if (dist < minDist) {
+                        minDist = dist;
+                        nearest = new Point(c, r);
+                    }
                 }
             }
         }
         return nearest;
     }
+
 }

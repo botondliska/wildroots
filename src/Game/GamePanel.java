@@ -1,3 +1,4 @@
+package Game;
 import Game.GameEngine;
 
 import javax.swing.*;
@@ -7,9 +8,8 @@ public class GamePanel extends JPanel {
 
     private JLabel moneyLabel;
     private Frame frame;
-    GameEngine gameEngine = new GameEngine();
 
-    public GamePanel(Frame f) {
+    public GamePanel(Frame f, GameEngine gameEngine) {
         frame = f;
         setLayout(new BorderLayout());
 

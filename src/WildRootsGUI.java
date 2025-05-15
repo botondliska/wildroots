@@ -3,7 +3,7 @@ import java.awt.*;
 
 public class WildRootsGUI {
     private JFrame frame;
-    private Game.GameEngine gameArea;
+    private Game.GameEngine gameEngine;
     private JPanel menuPanel;
 
     public WildRootsGUI() {
@@ -13,8 +13,6 @@ public class WildRootsGUI {
         frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
         frame.setUndecorated(true);
 
-        gameArea = new Game.GameEngine();
-        frame.getContentPane().add(gameArea);
         frame.getContentPane().setBackground(new Color(0,0,0,0));
         setCustomCursor();
         setBackground();
@@ -99,7 +97,9 @@ public class WildRootsGUI {
     private void startNewGame() {
         frame.getContentPane().removeAll();
 
-        GamePanel gamePanel = new GamePanel(frame);
+        gameEngine = new Game.GameEngine();
+
+        GamePanel gamePanel = new GamePanel(frame,gameEngine);
         frame.getContentPane().add(gamePanel);
 
         frame.revalidate();
