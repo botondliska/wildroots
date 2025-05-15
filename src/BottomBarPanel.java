@@ -4,11 +4,13 @@ import java.awt.event.*;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import Animals.*;
+import Game.GameEngine;
 
 
 public class BottomBarPanel extends JPanel {
 
     private Image backgroundImage;
+    private final GameEngine gameEngine;
 
     private final Map<String, Integer> itemData = new LinkedHashMap<>() {{
         put("lion", 2000);
@@ -23,7 +25,8 @@ public class BottomBarPanel extends JPanel {
     }};
 
 
-    public BottomBarPanel() {
+    public BottomBarPanel(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
         setLayout(new GridLayout(1, itemData.size(), 30, 0));
         setOpaque(false);
         setPreferredSize(new Dimension(1920, 180));
@@ -50,10 +53,11 @@ public class BottomBarPanel extends JPanel {
             public void mouseClicked(MouseEvent e) {
                 Object item = ShopItemFactory.createItem(key);
                 if (item != null) {
-                    Game.GameEngine.selectedItem = item;
+                    gameEngine.setSelectedItem(item);
                 }
             }
         });
+
 
 
 

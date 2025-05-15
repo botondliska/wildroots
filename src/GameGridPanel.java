@@ -2,6 +2,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import Animals.Animal;
+import Game.GameEngine;
 
 public class GameGridPanel extends JPanel {
 
@@ -12,25 +13,37 @@ public class GameGridPanel extends JPanel {
     public static final int ROWS = 13;
     public static final int WIDTH = CELL_SIZE * COLS;
     public static final int HEIGHT = CELL_SIZE * ROWS;
+    private final GameEngine gameEngine;
 
     private final Object[][] tiles = new Object[ROWS][COLS];
 
-    public GameGridPanel() {
+    public GameGridPanel(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
         setPreferredSize(new Dimension(WIDTH, HEIGHT));
         background = new ImageIcon(getClass().getResource("resources/game_field_background.png")).getImage();
         setOpaque(false);
-
         addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
-                if (Game.GameEngine.selectedItem == null) return;
+                Object selected = gameEngine.getSelectedItem();
+                if (selected == null) return;
 
                 int col = e.getX() / CELL_SIZE;
                 int row = e.getY() / CELL_SIZE;
 
-                tiles[row][col] = Game.GameEngine.selectedItem;
+                tiles[row][col] = selected;
+
+                if (selected instanceof Animal animal) {
+                    gameEngine.addAnimal(animal);
+                }
+
+                gameEngine.setSelectedItem(null);
                 repaint();
-                Game.GameEngine.selectedItem = null;
+
+                if(gameEngine.getSelectedItem() instanceof Animal animal) {
+                    gameEngine.addAnimal(animal);
+                }
+                gameEngine.setSelectedItem(null);
             }
         });
 
@@ -42,27 +55,29 @@ public class GameGridPanel extends JPanel {
         g.drawImage(background, 0, 0, getWidth(), getHeight(), this);
 
         g.setColor(Color.LIGHT_GRAY);
-
         for (int i = 0; i <= COLS; i++) {
             g.drawLine(i * CELL_SIZE, 0, i * CELL_SIZE, ROWS * CELL_SIZE);
         }
         for (int j = 0; j <= ROWS; j++) {
             g.drawLine(0, j * CELL_SIZE, COLS * CELL_SIZE, j * CELL_SIZE);
         }
+
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLS; col++) {
                 Object obj = tiles[row][col];
                 if (obj != null) {
                     String imagePath = getImagePathForObject(obj);
                     if (imagePath != null) {
-                        ImageIcon icon = new ImageIcon(getClass().getResource(imagePath));
-                        Image img = icon.getImage().getScaledInstance(CELL_SIZE, CELL_SIZE, Image.SCALE_SMOOTH);
-                        g.drawImage(img, col * CELL_SIZE, row * CELL_SIZE, null);
+                        ImageIcon icon = ImageCache.getScaledIcon(imagePath);
+                        if (icon != null) {
+                            icon.paintIcon(this, g, col * CELL_SIZE, row * CELL_SIZE);
+                        }
                     }
                 }
             }
         }
     }
+
 
     private String getImagePathForObject(Object obj) {
         if (obj instanceof Animals.Koala) return "resources/koala.png";
@@ -71,7 +86,7 @@ public class GameGridPanel extends JPanel {
         if (obj instanceof Animals.Giraffe) return "resources/giraffe.png";
         if (obj instanceof Tiles.Bush) return "resources/bush.png";
         if (obj instanceof Tiles.Tree) return "resources/tree.png";
-        if (obj instanceof Tiles.Water) return "resources/lake.png";
+        if (obj instanceof Tiles.Water) return "resources/water.png";
         if (obj instanceof Tiles.Road) return "resources/road.png";
         if (obj instanceof Tiles.Jeep) return "resources/jeep.png";
         return null;

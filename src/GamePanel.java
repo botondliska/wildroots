@@ -1,3 +1,5 @@
+import Game.GameEngine;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -5,15 +7,16 @@ public class GamePanel extends JPanel {
 
     private JLabel moneyLabel;
     private Frame frame;
+    GameEngine gameEngine = new GameEngine();
 
     public GamePanel(Frame f) {
         frame = f;
         setLayout(new BorderLayout());
 
-        GameGridPanel gridPanel = new GameGridPanel();
+        GameGridPanel gridPanel = new GameGridPanel(gameEngine);
         add(gridPanel, BorderLayout.CENTER);
 
-        BottomBarPanel bottomBar = new BottomBarPanel();
+        BottomBarPanel bottomBar = new BottomBarPanel(gameEngine);
         add(bottomBar, BorderLayout.SOUTH);
 
         JPanel topBar = new JPanel(new BorderLayout());

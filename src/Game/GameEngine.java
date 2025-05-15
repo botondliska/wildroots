@@ -1,44 +1,52 @@
 package Game;
+
 import javax.swing.*;
 import java.awt.*;
-import Animals.Animal;
-import Tiles.*;
+import java.util.ArrayList;
+import Animals.*;
 
-public class GameEngine extends JPanel{
+public class GameEngine extends JPanel {
 
-    public static Object selectedItem = null;
-    private Tiles.Tile[][] tiles;
+    public Object selectedItem = null;
+    private ArrayList<Animal> animals = new ArrayList<>();
+    private GameTimeManager timeManager;
 
     public GameEngine() {
         super();
         setFocusable(true);
+
+        // Időkezelő indítása
+        timeManager = new GameTimeManager(this::tick);
+        timeManager.start();
     }
-/*
-    public void generateMap(){
-        tiles = new Tiles.Tile[13][32];
-        for(int i=0;i<13;++i){
-            for(int j=0;j<32;++j){
-                int x = (int)(Math.random()*100);
-                if(x<4){
-                    tiles[i][j] = new Water();
-                }
-                else if(x<8){
-                    tiles[i][j] = new Bush();
-                }
-                else {
-                    tiles[i][j] = new Field();
-                }
-            }
+
+    private void tick() {
+        for (Animal animal : animals) {
+            animal.onTick();
         }
     }
-*/
-    public Tiles.Tile[] getTiles() {
-        Tiles.Tile[] temp = new Tiles.Tile[32*13];
-        for(int i=0;i<13;++i){
-            for(int j=0;j<32;++j){
-                temp[i*32+j]=tiles[i][j];
-            }
-        }
-        return temp;
+
+    public void setSpeed(GameTimeManager.Speed speed) {
+        timeManager.setSpeed(speed);
+    }
+
+    public GameTimeManager.Speed getCurrentSpeed() {
+        return timeManager.getCurrentSpeed();
+    }
+
+    public void stopTime() {
+        timeManager.stop();
+    }
+
+    public void setSelectedItem(Object item) {
+        this.selectedItem = item;
+    }
+
+    public Object getSelectedItem() {
+        return selectedItem;
+    }
+
+    public void addAnimal(Animal animal) {
+        animals.add(animal);
     }
 }
