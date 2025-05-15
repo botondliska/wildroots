@@ -13,7 +13,7 @@ public class GameGridPanel extends JPanel {
     public static final int WIDTH = CELL_SIZE * COLS;
     public static final int HEIGHT = CELL_SIZE * ROWS;
 
-    private final Animal[][] animals = new Animal[ROWS][COLS];
+    private final Object[][] tiles = new Object[ROWS][COLS];
 
     public GameGridPanel() {
         setPreferredSize(new Dimension(WIDTH, HEIGHT));
@@ -28,7 +28,7 @@ public class GameGridPanel extends JPanel {
                 int col = e.getX() / CELL_SIZE;
                 int row = e.getY() / CELL_SIZE;
 
-                animals[row][col] = Game.GameEngine.selectedItem;
+                tiles[row][col] = Game.GameEngine.selectedItem;
                 repaint();
                 Game.GameEngine.selectedItem = null;
             }
@@ -49,15 +49,32 @@ public class GameGridPanel extends JPanel {
         for (int j = 0; j <= ROWS; j++) {
             g.drawLine(0, j * CELL_SIZE, COLS * CELL_SIZE, j * CELL_SIZE);
         }
-        /*
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLS; col++) {
-                if (placedIcons[row][col] != null) {
-                    g.drawImage(placedIcons[row][col].getImage(),
-                            col * CELL_SIZE, row * CELL_SIZE, CELL_SIZE, CELL_SIZE, this);
+                Object obj = tiles[row][col];
+                if (obj != null) {
+                    String imagePath = getImagePathForObject(obj);
+                    if (imagePath != null) {
+                        ImageIcon icon = new ImageIcon(getClass().getResource(imagePath));
+                        Image img = icon.getImage().getScaledInstance(CELL_SIZE, CELL_SIZE, Image.SCALE_SMOOTH);
+                        g.drawImage(img, col * CELL_SIZE, row * CELL_SIZE, null);
+                    }
                 }
             }
         }
-        */
     }
+
+    private String getImagePathForObject(Object obj) {
+        if (obj instanceof Animals.Koala) return "resources/koala.png";
+        if (obj instanceof Animals.Lion) return "resources/lion.png";
+        if (obj instanceof Animals.Tiger) return "resources/tiger.png";
+        if (obj instanceof Animals.Giraffe) return "resources/giraffe.png";
+        if (obj instanceof Tiles.Bush) return "resources/bush.png";
+        if (obj instanceof Tiles.Tree) return "resources/tree.png";
+        if (obj instanceof Tiles.Water) return "resources/lake.png";
+        if (obj instanceof Tiles.Road) return "resources/road.png";
+        if (obj instanceof Tiles.Jeep) return "resources/jeep.png";
+        return null;
+    }
+
 }

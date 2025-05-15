@@ -3,7 +3,6 @@ import java.awt.*;
 
 public class WildRootsGUI {
     private JFrame frame;
-    private JLabel backgroundLabel;
     private Game.GameEngine gameArea;
     private JPanel menuPanel;
 
@@ -35,16 +34,27 @@ public class WildRootsGUI {
     private void setBackground() {
         ImageIcon backgroundIcon = new ImageIcon(getClass().getResource("resources/background.png"));
         Image scaledImage = backgroundIcon.getImage().getScaledInstance(1920, 1080, Image.SCALE_SMOOTH);
-        backgroundLabel = new JLabel(new ImageIcon(scaledImage));
-        backgroundLabel.setLayout(new BorderLayout());
-        frame.setContentPane(backgroundLabel);
+        Image backgroundImage = scaledImage;
+
+        JPanel backgroundPanel = new JPanel() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+            }
+        };
+
+        backgroundPanel.setLayout(new BorderLayout());
+        frame.setContentPane(backgroundPanel);
     }
+
 
     private void createMenu() {
         menuPanel = new JPanel();
         menuPanel.setLayout(new BoxLayout(menuPanel,BoxLayout.Y_AXIS));
         menuPanel.setBackground(new Color(0,0,0,0));
         menuPanel.setOpaque(false);
+
         JButton newGameButton = createImageButton("resources/start_game.png");
         JButton continueButton = createImageButton("resources/continue.png");
         JButton settingsButton = createImageButton("resources/settings.png");
@@ -64,7 +74,7 @@ public class WildRootsGUI {
         wrapperPanel.setOpaque(false);
         wrapperPanel.add(menuPanel);
 
-        backgroundLabel.add(wrapperPanel, BorderLayout.CENTER);
+        frame.getContentPane().add(wrapperPanel, BorderLayout.CENTER);
     }
 
 

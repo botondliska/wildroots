@@ -11,16 +11,17 @@ public class BottomBarPanel extends JPanel {
     private Image backgroundImage;
 
     private final Map<String, Integer> itemData = new LinkedHashMap<>() {{
-        put("resources/lion.png", 2000);
-        put("resources/tiger.png", 3000);
-        put("resources/koala.png", 500);
-        put("resources/giraffe.png", 1000);
-        put("resources/lake.png", 500);
-        put("resources/bush.png", 200);
-        put("resources/tree.png", 350);
-        put("resources/road.png", 100);
-        put("resources/jeep.png", 20000);
+        put("lion", 2000);
+        put("tiger", 3000);
+        put("koala", 500);
+        put("giraffe", 1000);
+        put("water", 500);
+        put("bush", 200);
+        put("tree", 350);
+        put("road", 100);
+        put("jeep", 20000);
     }};
+
 
     public BottomBarPanel() {
         setLayout(new GridLayout(1, itemData.size(), 30, 0));
@@ -34,12 +35,12 @@ public class BottomBarPanel extends JPanel {
         }
     }
 
-    private JPanel createItemPanel(String imagePath, int price) {
+    private JPanel createItemPanel(String key, int price) {
         JPanel panel = new JPanel();
         panel.setLayout(new BorderLayout());
         panel.setOpaque(false);
 
-        ImageIcon icon = new ImageIcon(getClass().getResource(imagePath));
+        ImageIcon icon = new ImageIcon(getClass().getResource("resources/" + key + ".png"));
         Image scaledImage = icon.getImage().getScaledInstance(96, 96, Image.SCALE_SMOOTH);
         JLabel iconLabel = new JLabel(new ImageIcon(scaledImage));
         iconLabel.setHorizontalAlignment(SwingConstants.CENTER);
@@ -47,9 +48,13 @@ public class BottomBarPanel extends JPanel {
         iconLabel.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                Game.GameEngine.selectedItem = new Gazelle(0,);
+                Object item = ShopItemFactory.createItem(key);
+                if (item != null) {
+                    Game.GameEngine.selectedItem = item;
+                }
             }
         });
+
 
 
         JLabel priceLabel = new JLabel(String.valueOf(price));

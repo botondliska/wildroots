@@ -11,7 +11,7 @@ public class GamePanel extends JPanel {
         setLayout(new BorderLayout());
 
         GameGridPanel gridPanel = new GameGridPanel();
-        add(gridPanel);
+        add(gridPanel, BorderLayout.CENTER);
 
         BottomBarPanel bottomBar = new BottomBarPanel();
         add(bottomBar, BorderLayout.SOUTH);
