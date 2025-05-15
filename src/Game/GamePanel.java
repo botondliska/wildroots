@@ -8,9 +8,11 @@ public class GamePanel extends JPanel {
 
     private JLabel moneyLabel;
     private Frame frame;
+    private GameEngine gameEngine;
 
     public GamePanel(Frame f, GameEngine gameEngine) {
         frame = f;
+        this.gameEngine = gameEngine;
         setLayout(new BorderLayout());
 
         GameGridPanel gridPanel = new GameGridPanel(gameEngine);
@@ -51,14 +53,25 @@ public class GamePanel extends JPanel {
         settingsButton.addActionListener(e -> openSettings());
     }
 
-    private void openSettings(){
-        System.out.println("open settings");
-        removeAll();
-        SettingsPanel settingsPanel = new SettingsPanel();
-        add(settingsPanel, BorderLayout.CENTER);
-        frame.revalidate();
-        frame.repaint();
+    private void openSettings() {
+
+        Container parent = this.getParent();
+        if (parent == null) return;
+
+        SettingsPanel settingsPanel = new SettingsPanel(gameEngine, () -> {
+            parent.removeAll();
+            parent.add(this, BorderLayout.CENTER);
+            parent.revalidate();
+            parent.repaint();
+        });
+
+        parent.removeAll();
+        parent.add(settingsPanel, BorderLayout.CENTER);
+        parent.revalidate();
+        parent.repaint();
     }
+
+
 
     private JButton createImageButton(String imagePath, int width, int height) {
         ImageIcon icon = new ImageIcon(getClass().getResource(imagePath));

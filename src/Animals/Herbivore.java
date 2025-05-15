@@ -54,7 +54,7 @@ public abstract class Herbivore extends Animal {
 
         Object obj = gameEngine.getGridObjectAt(position.y, position.x);
         if (obj instanceof Tiles.Bush || obj instanceof Tiles.Tree) {
-            hunger = Math.max(hunger - 50, 0)
+            hunger = Math.max(hunger - 50, 0);
         }
     }
 
