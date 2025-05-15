@@ -41,7 +41,10 @@ public class GameGridPanel extends JPanel {
                 repaint();
 
                 if(gameEngine.getSelectedItem() instanceof Animal animal) {
+                    animal.setEngine(gameEngine);
+                    animal.setPosition(new Point(col, row));
                     gameEngine.addAnimal(animal);
+
                 }
                 gameEngine.setSelectedItem(null);
             }
@@ -76,6 +79,19 @@ public class GameGridPanel extends JPanel {
                 }
             }
         }
+        for (Animal animal : gameEngine.getAnimals()) {
+            Point pos = animal.getPosition();
+            if (pos == null) continue;
+
+            String imagePath = getImagePathForObject(animal);
+            if (imagePath != null) {
+                ImageIcon icon = ImageCache.getScaledIcon(imagePath);
+                if (icon != null) {
+                    icon.paintIcon(this, g, pos.x * CELL_SIZE, pos.y * CELL_SIZE);
+                }
+            }
+        }
+
     }
 
 

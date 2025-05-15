@@ -1,6 +1,6 @@
 package Animals;
 
-public class Tiger extends Animal {
+public class Tiger extends Carnivore {
     public Tiger() {
         this.name = "Tiger";
     }
