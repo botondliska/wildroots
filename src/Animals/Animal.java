@@ -9,7 +9,6 @@ public abstract class Animal {
     protected int hunger = 60;
     protected int thirst = 60;
     protected int age = 0;
-    protected boolean resting = false;
     protected Point position; // (col, row)
     protected Point target = null;
 
@@ -17,7 +16,6 @@ public abstract class Animal {
 
     protected void moveTo(Point target) {
         this.target = target;
-        System.out.println(name + " célba tart: " + target);
     }
 
 
@@ -33,11 +31,9 @@ public abstract class Animal {
 
         // Frissítés
         position = new Point(newX, newY);
-        System.out.println(name + " lépett: (" + newX + ", " + newY + ")");
 
         // Ha elérte a célt
         if (position.equals(target)) {
-            System.out.println(name + " elérte a célját!");
             handleArrival();
             target = null;
             // Itt: enni / inni stb.
@@ -51,7 +47,6 @@ public abstract class Animal {
 
         if (obj instanceof Tiles.Water) {
             thirst = Math.max(thirst - 50, 0);
-            System.out.println(name + " ivott. Szomjúság: " + thirst);
         }
     }
 
@@ -73,28 +68,33 @@ public abstract class Animal {
     }
 
     public void onTick() {
-        System.out.println(name + " pozíciója: " + position);
-        System.out.println(name + " TICK - hunger: " + hunger + ", thirst: " + thirst);
         hunger++;
         thirst++;
         age++;
 
+        // Ha éhes vagy szomjas, keressen enni/inni valót
         if (thirst >= 50) {
             seekWater();
         }
 
-        if(target != null) {
+        // Ha van célpont → halad felé
+        if (target != null) {
             stepTowardTarget();
+            return;
+        }
+
+        // Ha nem éhes/szomjas/pihen → kezdjen el sétálni
+        if (hunger < 50 && thirst < 50) {
+            moveRandomly();
         }
     }
+
 
     protected void seekWater() {
         if (gameEngine == null || position == null) return;
 
         Point water = findNearestWater(position.y, position.x);
-        System.out.println("viz: " + water);
         if (water != null) {
-            System.out.println(name + " vízhez tart: " + water);
             moveTo(water);
         }
     }
@@ -118,5 +118,16 @@ public abstract class Animal {
         }
         return nearest;
     }
+
+    protected void moveRandomly() {
+        if (gameEngine == null) return;
+
+        int row = (int)(Math.random() * 13);
+        int col = (int)(Math.random() * 32);
+
+        Point roamTarget = new Point(col, row);
+        moveTo(roamTarget);
+    }
+
 
 }

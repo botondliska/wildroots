@@ -41,7 +41,6 @@ public class GameGridPanel extends JPanel {
                     jeep.setDirection(Direction.RIGHT);
                     gameEngine.addJeep(jeep);
 
-                    // Ne tedd be a grid-be!
                     gameEngine.setSelectedItem(null);
                     repaint();
                     return;
@@ -61,6 +60,7 @@ public class GameGridPanel extends JPanel {
                     gameEngine.addAnimal(animal);
                 }
 
+                gameEngine.spendMoney(gameEngine.getSelectedItemPrice());
                 gameEngine.setSelectedItem(null);
                 repaint();
             }

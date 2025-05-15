@@ -19,7 +19,6 @@ public abstract class Herbivore extends Animal {
 
         Point plant = findNearestPlant(position.y, position.x);
         if (plant != null) {
-            System.out.println(name + " növényt keres: " + plant);
             moveTo(plant);
         }
     }
@@ -55,8 +54,7 @@ public abstract class Herbivore extends Animal {
 
         Object obj = gameEngine.getGridObjectAt(position.y, position.x);
         if (obj instanceof Tiles.Bush || obj instanceof Tiles.Tree) {
-            hunger = Math.max(hunger - 50, 0);
-            System.out.println(name + " evett. Éhség: " + hunger);
+            hunger = Math.max(hunger - 50, 0)
         }
     }
 

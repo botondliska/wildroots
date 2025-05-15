@@ -11,24 +11,49 @@ import Tiles.*;
 public class GameEngine extends JPanel {
 
     private int tickcounter=0;
-    public Object selectedItem = null;
+    private Object selectedItem = null;
+    private int selectedItemPrice = 0;
     private ArrayList<Animal> animals = new ArrayList<>();
     private ArrayList<Jeep> jeeps = new ArrayList<>();
     private GameTimeManager timeManager;
     private final Object[][] grid = new Object[13][32];
     private GameGridPanel gameGridPanel;
-    private int money = 10000;
+    private int money = 30000;
     private GamePanel gamePanel;
     private MoodPanel moodPanel;
 
     public GameEngine() {
         super();
         setFocusable(true);
-
+        generateMap();
         // Időkezelő indítása
         timeManager = new GameTimeManager(this::tick);
         timeManager.start();
     }
+
+    public void generateMap() {
+        for (int row = 0; row < grid.length; row++) {
+            for (int col = 0; col < grid[0].length; col++) {
+                double rand = Math.random(); // [0.0 - 1.0)
+
+                Tile tile = null;
+
+                if (rand < 0.01) {
+                    tile = new Water();
+                } else if (rand < 0.03) {
+                    tile = new Bush();
+                } else if (rand < 0.05) {
+                    tile = new Tree();
+                }
+
+                if (tile != null) {
+                    tile.setPosition(new Point(col, row));
+                    grid[row][col] = tile;
+                }
+            }
+        }
+    }
+
 
     public int getMoney() {
         return money;
@@ -79,7 +104,9 @@ public class GameEngine extends JPanel {
         for (Jeep jeep : jeeps) {
             if (!jeep.isOnTour()) {
                 // Felültetünk 1–4 turistát
-                int count = (int) (Math.random() * 4) + 1;
+                int mood = moodPanel.getMood();
+                int count = ((int)(Math.random() * mood) % 4) + 1;
+
                 for (int i = 0; i < count; i++) {
                     jeep.board(new Tourist());
                 }
@@ -199,12 +226,20 @@ public class GameEngine extends JPanel {
         this.selectedItem = item;
     }
 
+    public void setSelectedItemPrice(int price) {
+        this.selectedItemPrice = price;
+    }
+
     public void setMoodPanel(MoodPanel moodPanel) {
         this.moodPanel = moodPanel;
     }
 
     public Object getSelectedItem() {
         return selectedItem;
+    }
+
+    public int getSelectedItemPrice() {
+        return selectedItemPrice;
     }
 
     public void addAnimal(Animal animal) {

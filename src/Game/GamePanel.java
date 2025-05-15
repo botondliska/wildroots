@@ -34,7 +34,7 @@ public class GamePanel extends JPanel {
                 new ImageIcon(getClass().getResource("resources/coin.png"))
                         .getImage().getScaledInstance(72, 72, Image.SCALE_SMOOTH)));
 
-        moneyLabel = new JLabel("10000");
+        moneyLabel = new JLabel("30000");
         moneyLabel.setFont(new Font("Arial", Font.BOLD, 72));
         moneyLabel.setForeground(Color.BLACK);
 

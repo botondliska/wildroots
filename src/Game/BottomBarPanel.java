@@ -55,6 +55,7 @@ public class BottomBarPanel extends JPanel {
                 Object item = ShopItemFactory.createItem(key);
                 if (item != null) {
                     gameEngine.setSelectedItem(item);
+                    gameEngine.setSelectedItemPrice(price);
                 }
             }
         });
