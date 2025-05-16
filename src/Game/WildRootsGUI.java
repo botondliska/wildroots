@@ -111,11 +111,9 @@ public class WildRootsGUI {
 
     private void continueGame() {
         System.out.println("Game continued");
-        // Itt lehet majd a játék betöltéséhez szükséges funkciókat hozzáadni
     }
 
     private void settings() {
         System.out.println("Settings selected!");
-        // Itt lehet majd a beállítási funkciókat hozzáadni
     }
 }

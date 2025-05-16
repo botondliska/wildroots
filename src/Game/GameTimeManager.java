@@ -5,9 +5,9 @@ import java.util.TimerTask;
 
 public class GameTimeManager {
     public enum Speed {
-        HOUR(1000), // 1 másodpercenként tickel (játékóra)
-        DAY(500),   // fél másodperc (játék nap)
-        WEEK(200);  // gyorsított hét
+        HOUR(1000),
+        DAY(500),
+        WEEK(200);
 
         private final int delayMs;
 
@@ -41,14 +41,10 @@ public class GameTimeManager {
 
     public void setSpeed(Speed newSpeed) {
         currentSpeed = newSpeed;
-        start(); // újraindítja a timer-t
+        start();
     }
 
     public Speed getCurrentSpeed() {
         return currentSpeed;
-    }
-
-    public void stop() {
-        if (timer != null) timer.cancel();
     }
 }

@@ -9,10 +9,10 @@ public abstract class Animal {
     protected int hunger = 60;
     protected int thirst = 60;
     protected int age = 0;
-    protected Point position; // (col, row)
+    protected Point position;
     protected Point target = null;
 
-    protected Game.GameEngine gameEngine; // referenciát kap a GameEngine példányra
+    protected Game.GameEngine gameEngine;
 
     protected void moveTo(Point target) {
         this.target = target;
@@ -25,25 +25,21 @@ public abstract class Animal {
         int dx = Integer.compare(target.x, position.x);
         int dy = Integer.compare(target.y, position.y);
 
-        // Mozgás egy lépést a cél felé
         int newX = position.x + dx;
         int newY = position.y + dy;
 
-        // Frissítés
         position = new Point(newX, newY);
 
-        // Ha elérte a célt
         if (position.equals(target)) {
             handleArrival();
             target = null;
-            // Itt: enni / inni stb.
         }
     }
 
     protected void handleArrival() {
         if (gameEngine == null || position == null) return;
 
-        Object obj = gameEngine.getGridObjectAt(position.y, position.x); // fontos: y=row, x=col
+        Object obj = gameEngine.getGridObjectAt(position.y, position.x);
 
         if (obj instanceof Tiles.Water) {
             thirst = Math.max(thirst - 50, 0);
@@ -72,20 +68,25 @@ public abstract class Animal {
         thirst++;
         age++;
 
-        // Ha éhes vagy szomjas, keressen enni/inni valót
         if (thirst >= 50) {
             seekWater();
         }
 
-        // Ha van célpont → halad felé
         if (target != null) {
             stepTowardTarget();
             return;
         }
 
-        // Ha nem éhes/szomjas/pihen → kezdjen el sétálni
         if (hunger < 50 && thirst < 50) {
-            moveRandomly();
+            Animal nearestBuddy = findNearestSameSpecies();
+            if (nearestBuddy != null) {
+                Point target = findAdjacentFreeCell(nearestBuddy);
+                if(target != null) {
+                    moveTo(target);
+                }
+            } else {
+                moveRandomly();
+            }
         }
     }
 
@@ -127,6 +128,59 @@ public abstract class Animal {
 
         Point roamTarget = new Point(col, row);
         moveTo(roamTarget);
+    }
+
+    protected Animal findNearestSameSpecies() {
+        if (gameEngine == null || position == null) return null;
+
+        Animal nearest = null;
+        int minDist = Integer.MAX_VALUE;
+
+        for (Animal other : gameEngine.getAnimals()) {
+            if (other == this) continue;
+            if (!other.getClass().equals(this.getClass())) continue;
+
+            Point otherPos = other.getPosition();
+            if (otherPos == null) continue;
+
+            int dist = Math.abs(position.x - otherPos.x) + Math.abs(position.y - otherPos.y);
+            if (dist < minDist) {
+                minDist = dist;
+                nearest = other;
+            }
+        }
+        return nearest;
+    }
+
+    protected Point findAdjacentFreeCell(Animal buddy) {
+        Point center = buddy.getPosition();
+        if (center == null || gameEngine == null) return null;
+
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                if (dx == 0 && dy == 0) continue;
+
+                int newX = center.x + dx;
+                int newY = center.y + dy;
+
+                if (newX < 0 || newY < 0 || newX >= 32 || newY >= 13) continue;
+
+                boolean occupied = false;
+                for (Animal a : gameEngine.getAnimals()) {
+                    Point pos = a.getPosition();
+                    if (pos != null && pos.x == newX && pos.y == newY) {
+                        occupied = true;
+                        break;
+                    }
+                }
+
+                if (!occupied && gameEngine.getGridObjectAt(newY, newX) == null) {
+                    return new Point(newX, newY);
+                }
+            }
+        }
+
+        return null;
     }
 
 

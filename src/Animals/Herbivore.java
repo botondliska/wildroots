@@ -7,7 +7,7 @@ import java.awt.*;
 public abstract class Herbivore extends Animal {
     @Override
     public void onTick() {
-        super.onTick(); // thirst frissítés
+        super.onTick();
 
         if (hunger >= 50) {
             seekPlant();
@@ -33,7 +33,7 @@ public abstract class Herbivore extends Animal {
                 Object obj = grid[r][c];
                 if (obj instanceof Bush || obj instanceof Tree) {
                     Point pos = ((Tile) obj).getPosition();
-                    if (pos == null) continue; // biztos, ami biztos
+                    if (pos == null) continue;
 
                     int dist = Math.abs(row - r) + Math.abs(col - c);
                     if (dist < minDist) {
@@ -50,7 +50,7 @@ public abstract class Herbivore extends Animal {
 
     @Override
     protected void handleArrival() {
-        super.handleArrival(); // víz ellenőrzés
+        super.handleArrival();
 
         Object obj = gameEngine.getGridObjectAt(position.y, position.x);
         if (obj instanceof Tiles.Bush || obj instanceof Tiles.Tree) {

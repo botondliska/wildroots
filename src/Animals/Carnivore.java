@@ -18,7 +18,6 @@ public abstract class Carnivore extends Animal {
 
         Point nearestPrey = findNearestPrey(position.y, position.x);
         if (nearestPrey != null) {
-            System.out.println(name + " vadászni indul: " + nearestPrey);
             moveTo(nearestPrey);
         }
     }
@@ -42,14 +41,12 @@ public abstract class Carnivore extends Animal {
 
     @Override
     protected void handleArrival() {
-        super.handleArrival(); // víz logika
+        super.handleArrival();
 
-        // Ellenőrizd, van-e növényevő ezen a mezőn
         Animal prey = gameEngine.getAnimalAt(position);
         if (prey instanceof Herbivore) {
             gameEngine.removeAnimal(prey);
             hunger = Math.max(hunger - 60, 0);
-            System.out.println(name + " megevett egy " + prey.getName() + "-t. Éhség: " + hunger);
         }
     }
 }

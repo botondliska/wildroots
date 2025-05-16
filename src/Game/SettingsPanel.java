@@ -2,7 +2,6 @@ package Game;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
 
 public class SettingsPanel extends JPanel {
 
@@ -37,7 +36,6 @@ public class SettingsPanel extends JPanel {
         backButton.setBounds(800, 550, 300, 50);
         add(backButton);
 
-        // 💡 Meghívjuk a külső callbacket
         backButton.addActionListener(e -> onBack.run());
     }
 

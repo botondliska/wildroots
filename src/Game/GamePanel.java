@@ -29,7 +29,7 @@ public class GamePanel extends JPanel {
         JButton settingsButton = createImageButton("resources/settings_button.png", 72, 72);
         topBar.add(settingsButton, BorderLayout.WEST);
 
-        JPanel moneyPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0)); // középre
+        JPanel moneyPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
         moneyPanel.setOpaque(false);
 
         JLabel coinIcon = new JLabel(new ImageIcon(

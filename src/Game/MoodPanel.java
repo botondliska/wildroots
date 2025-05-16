@@ -31,17 +31,14 @@ public class MoodPanel extends JPanel {
                 int height = getHeight();
                 int arc = 15;
 
-                // Háttér (üres rész – szürke)
                 g2.setColor(Color.LIGHT_GRAY);
                 g2.fillRoundRect(0, 0, width, height, arc, arc);
 
-                // Kitöltés (mood érték – világoskék)
                 int fillWidth = (int)(width * getPercentComplete());
-                g2.setColor(new Color(173, 216, 230)); // világoskék (light blue)
+                g2.setColor(new Color(173, 216, 230));
                 g2.fillRoundRect(0, 0, fillWidth, height, arc, arc);
 
-                // Keret – barna
-                g2.setColor(new Color(139, 69, 19)); // barna
+                g2.setColor(new Color(139, 69, 19));
                 g2.setStroke(new BasicStroke(2));
                 g2.drawRoundRect(0, 0, width - 1, height - 1, arc, arc);
             }

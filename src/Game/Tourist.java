@@ -8,10 +8,6 @@ public class Tourist {
         this.id = idCounter++;
     }
 
-    public int getId() {
-        return id;
-    }
-
     @Override
     public String toString() {
         return "Tourist#" + id;

@@ -26,7 +26,7 @@ public class GameEngine extends JPanel {
         super();
         setFocusable(true);
         generateMap();
-        // Időkezelő indítása
+
         timeManager = new GameTimeManager(this::tick);
         timeManager.start();
     }
@@ -34,7 +34,7 @@ public class GameEngine extends JPanel {
     public void generateMap() {
         for (int row = 0; row < grid.length; row++) {
             for (int col = 0; col < grid[0].length; col++) {
-                double rand = Math.random(); // [0.0 - 1.0)
+                double rand = Math.random();
 
                 Tile tile = null;
 
@@ -103,7 +103,7 @@ public class GameEngine extends JPanel {
     private void startJeepTour() {
         for (Jeep jeep : jeeps) {
             if (!jeep.isOnTour()) {
-                // Felültetünk 1–4 turistát
+
                 int mood = moodPanel.getMood();
                 int count = ((int)(Math.random() * mood) % 4) + 1;
 
@@ -114,7 +114,7 @@ public class GameEngine extends JPanel {
                 jeep.startTour();
                 addMoney(count * 500);
 
-                return; // Csak egy dzsip indul tickenként
+                return;
             }
         }
     }
@@ -128,14 +128,13 @@ public class GameEngine extends JPanel {
         Direction dir = jeep.getDirection();
 
         logNearbyAnimals(jeep);
-        // 1. Próbálj előre menni
+
         Point forward = nextPoint(pos, dir);
         if (isRoad(forward)) {
             jeep.setPosition(forward);
             return;
         }
 
-        // 2. Próbálj elfordulni (bal/jobb)
         for (Direction turn : getSideDirections(dir)) {
             Point side = nextPoint(pos, turn);
             if (isRoad(side)) {
@@ -145,14 +144,12 @@ public class GameEngine extends JPanel {
             }
         }
 
-        // 3. Visszafordulás
         Direction back = dir.opposite();
         Point backPos = nextPoint(pos, back);
         if (isRoad(backPos)) {
             jeep.setDirection(back);
             jeep.setPosition(backPos);
 
-            // Élmény kiértékelése
             HashSet<String> seen = jeep.getSeenAnimals();
             int reward = seen.size() * 1000;
             if (reward > 0) {
@@ -169,7 +166,7 @@ public class GameEngine extends JPanel {
 
     private void logNearbyAnimals(Jeep jeep) {
         Point pos = jeep.getPosition();
-        int radius = 3; // 3 cella minden irányban = 7x7-es mező
+        int radius = 3;
 
         for (int dy = -radius; dy <= radius; dy++) {
             for (int dx = -radius; dx <= radius; dx++) {
@@ -216,10 +213,6 @@ public class GameEngine extends JPanel {
 
     public GameTimeManager.Speed getCurrentSpeed() {
         return timeManager.getCurrentSpeed();
-    }
-
-    public void stopTime() {
-        timeManager.stop();
     }
 
     public void setSelectedItem(Object item) {

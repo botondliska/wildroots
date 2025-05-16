@@ -26,6 +26,7 @@ public class GameGridPanel extends JPanel {
             public void mousePressed(MouseEvent e) {
                 Object selected = gameEngine.getSelectedItem();
                 if (selected == null) return;
+                if (gameEngine.getSelectedItemPrice()>gameEngine.getMoney())return;
 
                 int col = e.getX() / CELL_SIZE;
                 int row = e.getY() / CELL_SIZE;
@@ -35,6 +36,10 @@ public class GameGridPanel extends JPanel {
                     if (!(tile instanceof Road)) {
                         return;
                     }
+
+                    int price = gameEngine.getSelectedItemPrice();
+                    if (gameEngine.getMoney() < price) return;
+                    gameEngine.spendMoney(price);
 
                     Point p = new Point(col, row);
                     jeep.setPosition(p);
@@ -72,14 +77,6 @@ public class GameGridPanel extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         g.drawImage(background, 0, 0, getWidth(), getHeight(), this);
-
-        g.setColor(Color.LIGHT_GRAY);
-        for (int i = 0; i <= COLS; i++) {
-            g.drawLine(i * CELL_SIZE, 0, i * CELL_SIZE, ROWS * CELL_SIZE);
-        }
-        for (int j = 0; j <= ROWS; j++) {
-            g.drawLine(0, j * CELL_SIZE, COLS * CELL_SIZE, j * CELL_SIZE);
-        }
 
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLS; col++) {
