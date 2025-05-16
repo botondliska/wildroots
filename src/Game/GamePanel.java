@@ -45,6 +45,14 @@ public class GamePanel extends JPanel {
         topBar.add(moneyPanel, BorderLayout.CENTER);
 
         MoodPanel moodPanel = new MoodPanel();
+        moodPanel.setOnGameOver(() -> {
+            JOptionPane.showMessageDialog(this,
+                    "A látogatók elégedettsége teljesen elfogyott!\nA játék véget ért.",
+                    "Játék vége",
+                    JOptionPane.WARNING_MESSAGE);
+            System.exit(0);
+        });
+
         gameEngine.setMoodPanel(moodPanel);
         topBar.add(moodPanel, BorderLayout.EAST);
 

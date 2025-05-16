@@ -6,6 +6,7 @@ public class MoodPanel extends JPanel {
 
     private JProgressBar moodBar;
     private JLabel moodIcon;
+    private Runnable onGameOver;
 
     private final ImageIcon happyIcon = new ImageIcon(
             new ImageIcon(getClass().getResource("resources/happy.png"))
@@ -57,18 +58,29 @@ public class MoodPanel extends JPanel {
     }
 
     public void changeMood(int value) {
-        int mood = moodBar.getValue()+value;
-        moodBar.setValue(mood>0?Math.min(100,mood):0);
-        if (getMood() < 30) {
+        int newMood = moodBar.getValue() + value;
+        newMood = Math.max(0, Math.min(100, newMood));
+        moodBar.setValue(newMood);
+
+        if (newMood < 30) {
             moodIcon.setIcon(angryIcon);
-        } else if (value < 70) {
+        } else if (newMood < 70) {
             moodIcon.setIcon(casualIcon);
         } else {
             moodIcon.setIcon(happyIcon);
         }
+
+        if (newMood == 0 && onGameOver != null) {
+            onGameOver.run();
+        }
     }
+
 
     public int getMood() {
         return moodBar.getValue();
+    }
+
+    public void setOnGameOver(Runnable onGameOver) {
+        this.onGameOver = onGameOver;
     }
 }

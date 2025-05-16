@@ -64,10 +64,8 @@ public class SaveGameManager {
         // Fájlba írás
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("savegame.dat"))) {
             oos.writeObject(saveData);
-            System.out.println("✅ Játékállás elmentve.");
         } catch (IOException e) {
             e.printStackTrace();
-            System.err.println("❌ Hiba történt a mentés során.");
         }
     }
 }

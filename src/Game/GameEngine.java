@@ -101,6 +101,8 @@ public class GameEngine extends JPanel {
         if (gameGridPanel != null) {
             gameGridPanel.repaint();
         }
+
+        checkWinCondition();
     }
 
     private void startJeepTour() {
@@ -321,6 +323,22 @@ public class GameEngine extends JPanel {
             System.out.println("Játék elmentve: " + file.getName());
         } catch (Exception e) {
             e.printStackTrace();
+        }
+    }
+    private void checkWinCondition() {
+        int goal = switch (GameDifficulty.currentDifficulty) {
+            case EASY -> 100_000;
+            case NORMAL -> 500_000;
+            case HARD -> 10_000_000;
+        };
+
+        if (money >= goal) {
+            timeManager.stop();
+            JOptionPane.showMessageDialog(this,
+                    "🎉 Gratulálunk, megnyerted a játékot!\nElért vagyon: " + money + " Ft",
+                    "Győzelem!",
+                    JOptionPane.INFORMATION_MESSAGE);
+            System.exit(0);
         }
     }
 

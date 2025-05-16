@@ -47,4 +47,8 @@ public class GameTimeManager {
     public Speed getCurrentSpeed() {
         return currentSpeed;
     }
+
+    public void stop() {
+        if (timer != null) timer.cancel();
+    }
 }

@@ -145,6 +145,55 @@ public class WildRootsGUI {
 
 
     private void settings() {
-        System.out.println("Settings selected!");
+        JPanel settingsPanel = new JPanel();
+        settingsPanel.setLayout(null);
+        settingsPanel.setOpaque(false);
+        settingsPanel.setPreferredSize(new Dimension(1920, 1080));
+
+        JButton difficultyButton = new JButton("Nehézség váltása");
+        difficultyButton.setBounds(800, 400, 300, 50);
+        settingsPanel.add(difficultyButton);
+
+        JLabel difficultyLabel = new JLabel("", SwingConstants.CENTER);
+        difficultyLabel.setBounds(800, 470, 300, 30);
+        difficultyLabel.setFont(new Font("Arial", Font.BOLD, 24));
+        difficultyLabel.setForeground(new Color(26, 51, 22));
+        updateDifficultyLabel(difficultyLabel);
+        settingsPanel.add(difficultyLabel);
+
+        difficultyButton.addActionListener(e -> {
+            GameDifficulty.currentDifficulty = switch (GameDifficulty.currentDifficulty) {
+                case EASY -> Difficulty.NORMAL;
+                case NORMAL -> Difficulty.HARD;
+                case HARD -> Difficulty.EASY;
+            };
+            updateDifficultyLabel(difficultyLabel);
+        });
+
+        JButton backButton = new JButton("Vissza a főmenübe");
+        backButton.setBounds(800, 530, 300, 50);
+        backButton.addActionListener(e -> {
+            frame.getContentPane().removeAll();
+            setBackground();
+            createMenu();
+            frame.revalidate();
+            frame.repaint();
+        });
+        settingsPanel.add(backButton);
+
+        frame.getContentPane().removeAll();
+        frame.getContentPane().add(settingsPanel);
+        frame.revalidate();
+        frame.repaint();
     }
+
+    private void updateDifficultyLabel(JLabel label) {
+        String text = switch (GameDifficulty.currentDifficulty) {
+            case EASY -> "Nehézség: KÖNNYŰ";
+            case NORMAL -> "Nehézség: NORMÁL";
+            case HARD -> "Nehézség: NEHÉZ";
+        };
+        label.setText(text);
+    }
+
 }

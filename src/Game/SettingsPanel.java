@@ -11,6 +11,7 @@ public class SettingsPanel extends JPanel {
     private final JButton speedButton;
     private final JButton backButton;
     private final JButton saveButton;
+    private final JButton exitButton;
     private final GameEngine gameEngine;
 
     public SettingsPanel(GameEngine gameEngine, Runnable onBack) {
@@ -43,6 +44,14 @@ public class SettingsPanel extends JPanel {
         backButton.setBounds(800, 600, 300, 50);
         backButton.addActionListener(e -> onBack.run());
         add(backButton);
+
+        exitButton = new JButton("Kilépés a játékból");
+        exitButton.setBounds(800, 670, 300, 50);
+        add(exitButton);
+        exitButton.addActionListener(e -> {
+            System.exit(0);
+        });
+
     }
 
     private void cycleSpeed() {
