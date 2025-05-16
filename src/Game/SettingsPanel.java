@@ -2,6 +2,7 @@ package Game;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.File;
 
 public class SettingsPanel extends JPanel {
 
@@ -9,6 +10,7 @@ public class SettingsPanel extends JPanel {
     private final JLabel speedLabel;
     private final JButton speedButton;
     private final JButton backButton;
+    private final JButton saveButton;
     private final GameEngine gameEngine;
 
     public SettingsPanel(GameEngine gameEngine, Runnable onBack) {
@@ -26,17 +28,21 @@ public class SettingsPanel extends JPanel {
         speedLabel = new JLabel("", SwingConstants.CENTER);
         speedLabel.setBounds(800, 470, 300, 40);
         speedLabel.setFont(new Font("Arial", Font.BOLD, 24));
-        speedLabel.setForeground(new Color(26,51,22));
+        speedLabel.setForeground(new Color(26, 51, 22));
         updateSpeedLabel();
         add(speedLabel);
 
         speedButton.addActionListener(e -> cycleSpeed());
 
-        backButton = new JButton("Vissza a játékhoz");
-        backButton.setBounds(800, 550, 300, 50);
-        add(backButton);
+        saveButton = new JButton("Játék mentése");
+        saveButton.setBounds(800, 530, 300, 50);
+        saveButton.addActionListener(e -> saveGame());
+        add(saveButton);
 
+        backButton = new JButton("Vissza a játékhoz");
+        backButton.setBounds(800, 600, 300, 50);
         backButton.addActionListener(e -> onBack.run());
+        add(backButton);
     }
 
     private void cycleSpeed() {
@@ -57,6 +63,27 @@ public class SettingsPanel extends JPanel {
             case WEEK -> "Sebesség: HÉT";
         };
         speedLabel.setText(labelText);
+    }
+
+    private void saveGame() {
+        JFileChooser fileChooser = new JFileChooser();
+        fileChooser.setDialogTitle("Játék mentése");
+
+        int result = fileChooser.showSaveDialog(this);
+        if (result == JFileChooser.APPROVE_OPTION) {
+            File selectedFile = fileChooser.getSelectedFile();
+
+            if (!selectedFile.getName().endsWith(".sav")) {
+                selectedFile = new File(selectedFile.getAbsolutePath() + ".sav");
+            }
+
+            try {
+                gameEngine.saveGame(selectedFile);
+                JOptionPane.showMessageDialog(this, "Játék sikeresen elmentve!", "Mentés", JOptionPane.INFORMATION_MESSAGE);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, "Hiba a mentés során: " + ex.getMessage(), "Hiba", JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }
 
     @Override

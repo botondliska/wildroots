@@ -1,6 +1,8 @@
 package Tiles;
 
-public class Tree extends Tile {
+import java.io.Serializable;
+
+public class Tree extends Tile implements Serializable {
     public Tree() {
         this.type = "Tree";
     }

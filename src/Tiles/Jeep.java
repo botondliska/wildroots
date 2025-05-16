@@ -2,11 +2,12 @@ package Tiles;
 
 import Game.*;
 import java.awt.*;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
-public class Jeep extends Tile {
+public class Jeep extends Tile implements Serializable {
 
     private final List<Tourist> passengers = new ArrayList<>();
     private boolean onTour = false;
@@ -65,7 +66,7 @@ public class Jeep extends Tile {
         onTour = false;
     }
 
-    public void startTour() {
+    public void setOnTour() {
         onTour = true;
     }
 

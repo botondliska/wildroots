@@ -1,6 +1,8 @@
 package Game;
 
-public class Tourist {
+import java.io.Serializable;
+
+public class Tourist implements Serializable {
     private static int idCounter = 1;
     private int id;
 

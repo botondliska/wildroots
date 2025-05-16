@@ -1,6 +1,8 @@
 package Tiles;
 
-public class Bush extends Tile {
+import java.io.Serializable;
+
+public class Bush extends Tile implements Serializable {
     public Bush() {
         this.type = "Bush";
     }

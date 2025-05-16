@@ -3,8 +3,9 @@ package Animals;
 import Tiles.*;
 
 import java.awt.*;
+import java.io.Serializable;
 
-public abstract class Animal {
+public abstract class Animal implements Serializable {
     protected String name;
     protected int hunger = 60;
     protected int thirst = 60;
@@ -183,5 +184,25 @@ public abstract class Animal {
         return null;
     }
 
+    public void setHunger(int hunger) {
+        this.hunger = hunger;
+    }
 
+    public void setThirst(int thirst) {
+        this.thirst = thirst;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public int getHunger() {
+        return hunger;
+    }
+    public int getThirst() {
+        return thirst;
+    }
+    public int getAge() {
+        return age;
+    }
 }

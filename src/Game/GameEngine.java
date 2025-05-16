@@ -2,11 +2,14 @@ package Game;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.HashSet;
-
 import Animals.*;
 import Tiles.*;
+import Save.*;
 
 public class GameEngine extends JPanel {
 
@@ -111,7 +114,7 @@ public class GameEngine extends JPanel {
                     jeep.board(new Tourist());
                 }
 
-                jeep.startTour();
+                jeep.setOnTour();
                 addMoney(count * 500);
 
                 return;
@@ -272,5 +275,54 @@ public class GameEngine extends JPanel {
     public void removeAnimal(Animal a) {
         animals.remove(a);
     }
+
+    public void saveGame(File file) {
+        SaveData save = new SaveData();
+
+        save.money = this.money;
+        save.speed = getCurrentSpeed().name();
+
+        for (int row = 0; row < 13; row++) {
+            for (int col = 0; col < 32; col++) {
+                Object obj = grid[row][col];
+                if (obj instanceof Tile tile) {
+                    TileData td = new TileData();
+                    td.type = tile.getClass().getSimpleName().toLowerCase();
+                    td.row = row;
+                    td.col = col;
+                    save.tiles.add(td);
+                }
+            }
+        }
+
+        for (Animal a : animals) {
+            AnimalData ad = new AnimalData();
+            ad.type = a.getClass().getSimpleName().toLowerCase();
+            ad.row = a.getPosition().y;
+            ad.col = a.getPosition().x;
+            ad.hunger = a.getHunger();
+            ad.thirst = a.getThirst();
+            ad.age = a.getAge();
+            save.animals.add(ad);
+        }
+
+        for (Jeep jeep : jeeps) {
+            JeepData jd = new JeepData();
+            jd.row = jeep.getPosition().y;
+            jd.col = jeep.getPosition().x;
+            jd.direction = jeep.getDirection().name();
+            jd.passengerCount = jeep.getPassengerCount();
+            jd.onTour = jeep.isOnTour();
+            save.jeeps.add(jd);
+        }
+
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(file))) {
+            out.writeObject(save);
+            System.out.println("Játék elmentve: " + file.getName());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 
 }

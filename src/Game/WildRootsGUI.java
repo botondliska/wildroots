@@ -1,6 +1,9 @@
 package Game;
+
+import Save.*;
 import javax.swing.*;
 import java.awt.*;
+import java.io.File;
 
 public class WildRootsGUI {
     private JFrame frame;
@@ -110,8 +113,36 @@ public class WildRootsGUI {
 
 
     private void continueGame() {
-        System.out.println("Game continued");
+        GameEngine loadedEngine = LoadGameManager.loadGame();
+
+        if (loadedEngine != null) {
+            GamePanel gamePanel = new GamePanel(frame, loadedEngine);
+            loadedEngine.setGamePanel(gamePanel);
+
+            // MoodPanel beállítása, ha van ilyen a GamePanelen belül
+            for (Component c : gamePanel.getComponents()) {
+                if (c instanceof JPanel panel) {
+                    for (Component inner : panel.getComponents()) {
+                        if (inner instanceof MoodPanel moodPanel) {
+                            loadedEngine.setMoodPanel(moodPanel);
+                        }
+                    }
+                }
+            }
+
+            frame.getContentPane().removeAll();
+            frame.getContentPane().add(gamePanel);
+            frame.revalidate();
+            frame.repaint();
+
+            System.out.println("✅ Játék betöltve és elindítva.");
+        } else {
+            JOptionPane.showMessageDialog(frame, "Nem sikerült betölteni a mentést.", "Hiba", JOptionPane.ERROR_MESSAGE);
+        }
     }
+
+
+
 
     private void settings() {
         System.out.println("Settings selected!");
