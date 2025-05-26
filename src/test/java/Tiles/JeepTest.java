@@ -12,8 +12,8 @@ public class JeepTest {
 
     @BeforeEach
     public void setUp() {
-        jeep = new Jeep();  // Jeep példányosítása
-        jeep.setPosition(new Point(5, 5));  // Jeep pozíció beállítása
+        jeep = new Jeep();
+        jeep.setPosition(new Point(5, 5));
     }
 
     @Test
@@ -21,7 +21,6 @@ public class JeepTest {
         Point newPosition = new Point(10, 10);
         jeep.setPosition(newPosition);
 
-        // Ellenőrizzük, hogy a pozíció megfelelően lett beállítva
         assertEquals(newPosition, jeep.getPosition());
     }
 
@@ -30,7 +29,6 @@ public class JeepTest {
         String animalName = "Lion";
         jeep.logSeenAnimal(animalName);
 
-        // Ellenőrizzük, hogy az állat neve bekerült a naplóba
         assertTrue(jeep.getSeenAnimals().contains(animalName));
     }
 
@@ -39,16 +37,14 @@ public class JeepTest {
         jeep.logSeenAnimal("Lion");
         jeep.clearSeenAnimals();
 
-        // Ellenőrizzük, hogy a napló törlődött
         assertTrue(jeep.getSeenAnimals().isEmpty());
     }
 
     @Test
     public void testBoardPassenger() {
-        Tourist tourist = new Tourist();  // Feltételezve, hogy létezik Tourist osztály
+        Tourist tourist = new Tourist();
         jeep.board(tourist);
 
-        // Ellenőrizzük, hogy az utas fel lett-e szállítva
         assertEquals(1, jeep.getPassengerCount());
     }
 
@@ -58,7 +54,7 @@ public class JeepTest {
         Tourist tourist2 = new Tourist();
         Tourist tourist3 = new Tourist();
         Tourist tourist4 = new Tourist();
-        Tourist tourist5 = new Tourist();  // Ez már túl sok utas lesz
+        Tourist tourist5 = new Tourist();
 
         jeep.board(tourist1);
         jeep.board(tourist2);
@@ -77,23 +73,20 @@ public class JeepTest {
     public void testSetAndGetDirection() {
         jeep.setDirection(Direction.LEFT);
 
-        // Ellenőrizzük, hogy az irány megfelelően lett beállítva
         assertEquals(Direction.LEFT, jeep.getDirection());
     }
 
     @Test
     public void testOnTour() {
-        // Ellenőrizzük, hogy alapértelmezés szerint nincs túra
+
         assertFalse(jeep.isOnTour());
 
-        jeep.setOnTour();  // Elindítjuk a túrát
+        jeep.setOnTour();
 
-        // Ellenőrizzük, hogy a jeep túrán van-e
         assertTrue(jeep.isOnTour());
 
-        jeep.endTour();  // Befejezzük a túrát
+        jeep.endTour();
 
-        // Ellenőrizzük, hogy a túra befejeződött-e
         assertFalse(jeep.isOnTour());
     }
 }

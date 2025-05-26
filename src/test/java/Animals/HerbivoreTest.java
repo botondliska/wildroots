@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.awt.*;
 import Game.GameEngine;
 import Tiles.Bush;
-import Tiles.Tree;
 
 public class HerbivoreTest {
 
@@ -15,43 +14,38 @@ public class HerbivoreTest {
 
     @BeforeEach
     public void setUp() {
-        gameEngine = new GameEngine();  // GameEngine példányosítása
-        koala = new Koala();  // Koala példányosítása, amely a Herbivore leszármazottja
+        gameEngine = new GameEngine();
+        koala = new Koala();
         koala.setEngine(gameEngine);
-        koala.setPosition(new Point(5, 5)); // Pozíció beállítása
+        koala.setPosition(new Point(5, 5));
 
-        // Bokor vagy fa elhelyezése a grid-en, amit a koala enni tud
-        gameEngine.getGrid()[6][6] = new Bush(); // Bokor létrehozása
-        // gameEngine.getGrid()[7][7] = new Tree(new Point(7, 7)); // Fa létrehozása (opcionális, ha szükséges)
+        gameEngine.getGrid()[6][6] = new Bush();
     }
 
     @Test
     public void testHungerAndSeekPlant() {
         koala.setThirst(0);
-        koala.setHunger(60); // Az éhség elérte a küszöböt, így a koalának növényre kell vadásznia
+        koala.setHunger(60);
 
-        koala.onTick();  // Egy tick előre léptetése
+        koala.onTick();
 
-        // Ellenőrizzük, hogy a Koala a legközelebbi növény felé mozdult
-        assertEquals(koala.findNearestPlant(koala.getPosition().x,koala.getPosition().y), koala.target);  // A célpontnak a Bush pozíciójának kell lennie
+        assertEquals(koala.findNearestPlant(koala.getPosition().x,koala.getPosition().y), koala.target);
     }
 
     @Test
     public void testHandleArrivalAtPlant() {
-        koala.setPosition(new Point(6, 6)); // A Koala ugyanoda kerül, ahol a növény (Bush)
-        koala.handleArrival();  // A Koala megérkezik a növényhez
+        koala.setPosition(new Point(6, 6));
+        koala.handleArrival();
 
-        // Ellenőrizzük, hogy az éhség csökkent
-        assertTrue(koala.getHunger() < 60);  // Az éhség csökkent (50 alá)
+        assertTrue(koala.getHunger() < 60);
     }
 
     @Test
     public void testOnTickHunger() {
         int initialHunger = koala.getHunger();
 
-        koala.onTick();  // Tick előre léptetése
+        koala.onTick();
 
-        // Ellenőrizzük, hogy az éhség növekedett-e
         assertTrue(koala.getHunger() > initialHunger);
     }
 }
