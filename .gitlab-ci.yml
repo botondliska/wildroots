@@ -33,7 +33,7 @@ unit-test-job:   # This job runs in the test stage.
   stage: test    # It only starts when the job in the build stage completes successfully.
   script:
     - echo "Running unit tests..."
-    - apt-get update && apt-get install -y maven
+    - apt-get update && apt-get install -y openjdk-21-jdk && apt-get install -y maven
     - mvn test
     - echo "Code coverage is 90%"
 
