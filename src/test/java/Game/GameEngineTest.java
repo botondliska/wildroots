@@ -1,11 +1,11 @@
-package Game;
+package game;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import Animals.Koala;
-import Tiles.Road;
-import Tiles.Jeep;
+import animals.Koala;
+import tiles.Road;
+import tiles.Jeep;
 import java.awt.*;
 
 public class GameEngineTest {

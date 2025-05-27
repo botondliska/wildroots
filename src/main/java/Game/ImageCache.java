@@ -1,18 +1,18 @@
 package game;
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.ImageIcon;
+import java.awt.Image;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
 
 public class ImageCache {
-    private static final Map<String, ImageIcon> cache = new HashMap<>();
+    private static final Map<String, ImageIcon> Cache = new HashMap<>();
     private static final int TARGET_WIDTH = 60;
     private static final int TARGET_HEIGHT = 60;
 
     public static ImageIcon getScaledIcon(String path) {
-        if (cache.containsKey(path)) {
-            return cache.get(path);
+        if (Cache.containsKey(path)) {
+            return Cache.get(path);
         }
 
         URL url = ImageCache.class.getResource(path);
@@ -24,7 +24,7 @@ public class ImageCache {
         ImageIcon original = new ImageIcon(url);
         Image scaled = original.getImage().getScaledInstance(TARGET_WIDTH, TARGET_HEIGHT, Image.SCALE_SMOOTH);
         ImageIcon scaledIcon = new ImageIcon(scaled);
-        cache.put(path, scaledIcon);
+        Cache.put(path, scaledIcon);
 
         return scaledIcon;
     }

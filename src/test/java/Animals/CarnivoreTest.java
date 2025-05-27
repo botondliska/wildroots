@@ -1,10 +1,10 @@
-package Animals;
+package animals;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import java.awt.*;
-import Game.GameEngine;
+import game.GameEngine;
 
 public class CarnivoreTest {
 

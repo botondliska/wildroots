@@ -1,6 +1,6 @@
-package Tiles;
+package tiles;
 
-import Game.Tourist;
+import game.Tourist;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
