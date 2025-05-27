@@ -33,6 +33,7 @@ unit-test-job:   # This job runs in the test stage.
   stage: test    # It only starts when the job in the build stage completes successfully.
   script:
     - echo "Running unit tests..."
+    - apt-get update && apt-get install -y maven
     - mvn test
     - echo "Code coverage is 90%"
 
@@ -40,6 +41,7 @@ lint-test-job:   # This job also runs in the test stage.
   stage: test    # It can run at the same time as unit-test-job (in parallel).
   script:
     - echo "Linting code..."
+    - apt-get update && apt-get install -y maven
     - mvn checkstyle:check
     - echo "No lint issues found."
 
@@ -48,5 +50,6 @@ deploy-job:      # This job runs in the deploy stage.
   environment: production
   script:
     - echo "Deploying application..."
+    - apt-get update && apt-get install -y maven
     - mvn deploy
     - echo "Application successfully deployed."
