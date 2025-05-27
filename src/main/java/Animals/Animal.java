@@ -1,6 +1,6 @@
-package Animals;
+package animals;
 
-import Tiles.*;
+import tiles.*;
 
 import java.awt.*;
 import java.io.Serializable;
@@ -13,7 +13,7 @@ public abstract class Animal implements Serializable {
     protected Point position;
     protected Point target = null;
 
-    protected Game.GameEngine gameEngine;
+    protected game.GameEngine gameEngine;
 
     protected void moveTo(Point target) {
         this.target = target;
@@ -42,7 +42,7 @@ public abstract class Animal implements Serializable {
 
         Object obj = gameEngine.getGridObjectAt(position.y, position.x);
 
-        if (obj instanceof Tiles.Water) {
+        if (obj instanceof Water) {
             thirst = Math.max(thirst - 50, 0);
         }
     }
@@ -52,7 +52,7 @@ public abstract class Animal implements Serializable {
         this.position = position;
     }
 
-    public void setEngine(Game.GameEngine gameEngine) {
+    public void setEngine(game.GameEngine gameEngine) {
         this.gameEngine = gameEngine;
     }
 

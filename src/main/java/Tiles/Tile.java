@@ -1,4 +1,4 @@
-package Tiles;
+package tiles;
 
 import java.awt.*;
 import java.io.Serializable;

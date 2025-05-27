@@ -1,11 +1,11 @@
-package Game;
+package game;
 
-import Animals.*;
-import Save.AnimalData;
-import Save.JeepData;
-import Save.SaveData;
-import Save.TileData;
-import Tiles.*;
+import animals.*;
+import save.AnimalData;
+import save.JeepData;
+import save.SaveData;
+import save.TileData;
+import tiles.*;
 
 import javax.swing.*;
 import java.awt.*;

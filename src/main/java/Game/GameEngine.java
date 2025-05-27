@@ -1,4 +1,4 @@
-package Game;
+package game;
 
 import javax.swing.*;
 import java.awt.*;
@@ -7,9 +7,9 @@ import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.HashSet;
-import Animals.*;
-import Tiles.*;
-import Save.*;
+import animals.*;
+import tiles.*;
+import save.*;
 
 public class GameEngine extends JPanel {
 

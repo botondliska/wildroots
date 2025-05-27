@@ -1,6 +1,6 @@
-package Animals;
+package animals;
 
-import Tiles.*;
+import tiles.*;
 
 import java.awt.*;
 
@@ -53,7 +53,7 @@ public abstract class Herbivore extends Animal {
         super.handleArrival();
 
         Object obj = gameEngine.getGridObjectAt(position.y, position.x);
-        if (obj instanceof Tiles.Bush || obj instanceof Tiles.Tree) {
+        if (obj instanceof tiles.Bush || obj instanceof tiles.Tree) {
             hunger = Math.max(hunger - 50, 0);
         }
     }

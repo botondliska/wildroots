@@ -1,9 +1,9 @@
-package Game;
+package game;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-import Animals.Animal;
-import Tiles.*;
+import animals.Animal;
+import tiles.*;
 
 public class GameGridPanel extends JPanel {
 
@@ -53,7 +53,7 @@ public class GameGridPanel extends JPanel {
 
 
 
-                if (selected instanceof Tiles.Tile tile) {
+                if (selected instanceof tiles.Tile tile) {
                     tile.setPosition(new Point(col, row));
                     gameEngine.getGrid()[row][col] = selected;
                 }
@@ -121,15 +121,15 @@ public class GameGridPanel extends JPanel {
 
 
     private String getImagePathForObject(Object obj) {
-        if (obj instanceof Animals.Koala) return "/koala.png";
-        if (obj instanceof Animals.Lion) return "/lion.png";
-        if (obj instanceof Animals.Tiger) return "/tiger.png";
-        if (obj instanceof Animals.Giraffe) return "/giraffe.png";
-        if (obj instanceof Tiles.Bush) return "/bush.png";
-        if (obj instanceof Tiles.Tree) return "/tree.png";
-        if (obj instanceof Tiles.Water) return "/water.png";
-        if (obj instanceof Tiles.Road) return "/road.png";
-        if (obj instanceof Tiles.Jeep) return "/jeep.png";
+        if (obj instanceof animals.Koala) return "/koala.png";
+        if (obj instanceof animals.Lion) return "/lion.png";
+        if (obj instanceof animals.Tiger) return "/tiger.png";
+        if (obj instanceof animals.Giraffe) return "/giraffe.png";
+        if (obj instanceof tiles.Bush) return "/bush.png";
+        if (obj instanceof tiles.Tree) return "/tree.png";
+        if (obj instanceof tiles.Water) return "/water.png";
+        if (obj instanceof tiles.Road) return "/road.png";
+        if (obj instanceof tiles.Jeep) return "/jeep.png";
         return null;
     }
 

@@ -1,6 +1,6 @@
-package Game;
-import Animals.*;
-import Tiles.*;
+package game;
+import animals.*;
+import tiles.*;
 
 public class ShopItemFactory {
     public static Object createItem(String key) {

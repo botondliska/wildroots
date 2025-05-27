@@ -1,13 +1,11 @@
-package Game;
+package game;
 
-import Save.*;
 import javax.swing.*;
 import java.awt.*;
-import java.io.File;
 
 public class WildRootsGUI {
     private JFrame frame;
-    private Game.GameEngine gameEngine;
+    private game.GameEngine gameEngine;
     private JPanel menuPanel;
 
     public WildRootsGUI() {

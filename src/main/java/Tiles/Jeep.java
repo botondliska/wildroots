@@ -1,6 +1,6 @@
-package Tiles;
+package tiles;
 
-import Game.*;
+import game.*;
 import java.awt.*;
 import java.io.Serializable;
 import java.util.ArrayList;

@@ -1,11 +1,9 @@
-package Game;
+package game;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import Animals.*;
-import Game.GameEngine;
 
 
 public class BottomBarPanel extends JPanel {

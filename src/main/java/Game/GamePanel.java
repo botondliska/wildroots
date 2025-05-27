@@ -1,5 +1,4 @@
-package Game;
-import Game.GameEngine;
+package game;
 
 import javax.swing.*;
 import java.awt.*;

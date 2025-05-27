@@ -1,8 +1,8 @@
-package Save;
+package save;
 
-import Game.GameEngine;
-import Animals.Animal;
-import Tiles.*;
+import game.GameEngine;
+import animals.Animal;
+import tiles.*;
 
 import java.awt.*;
 import java.io.FileOutputStream;
