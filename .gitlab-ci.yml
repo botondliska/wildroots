@@ -34,7 +34,7 @@ unit-test-job:   # This job runs in the test stage.
   script:
     - echo "Running unit tests..."
     - apt-get update && apt-get install -y openjdk-21-jdk && apt-get install -y maven
-    - mvn test
+    - mvn test -X
     - echo "Code coverage is 90%"
 
 lint-test-job:   # This job also runs in the test stage.
