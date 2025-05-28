@@ -2,10 +2,12 @@ package animals;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
-import java.awt.*;
+
+import java.awt.Point;
 import game.GameEngine;
 import tiles.Water;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class AnimalTest {
 
@@ -24,7 +26,7 @@ public class AnimalTest {
     public void testMoveTo() {
         Point target = new Point(10, 10);
         koala.moveTo(target);
-        assertEquals(target, koala.target);
+        assertEquals(target, koala.getTarget());
     }
 
     @Test

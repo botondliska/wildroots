@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import animals.Koala;
 import tiles.Road;
 import tiles.Jeep;
-import java.awt.*;
+import java.awt.Point;
 
 public class GameEngineTest {
 

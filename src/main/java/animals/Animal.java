@@ -1,17 +1,16 @@
 package animals;
 
-import tiles.*;
-
-import java.awt.*;
+import tiles.Water;
+import java.awt.Point;
 import java.io.Serializable;
 
 public abstract class Animal implements Serializable {
-    protected String name;
-    protected int hunger = 60;
-    protected int thirst = 60;
-    protected int age = 0;
-    protected Point position;
-    protected Point target = null;
+    private String name;
+    private int hunger = 60;
+    private int thirst = 60;
+    private int age = 0;
+    private Point position;
+    private Point target = null;
 
     protected game.GameEngine gameEngine;
 
@@ -60,6 +59,7 @@ public abstract class Animal implements Serializable {
         return position;
     }
 
+    public void setName(String name) {this.name = name;}
     public String getName() {
         return name;
     }
@@ -205,4 +205,5 @@ public abstract class Animal implements Serializable {
     public int getAge() {
         return age;
     }
+    public Point getTarget() {return target;}
 }

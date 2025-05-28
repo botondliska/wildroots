@@ -8,15 +8,15 @@ public abstract class Carnivore extends Animal {
     public void onTick() {
         super.onTick();
 
-        if (hunger >= 50 && target == null) {
+        if (this.getHunger() >= 50 && this.getTarget() == null) {
             seekPrey();
         }
     }
 
     protected void seekPrey() {
-        if (gameEngine == null || position == null) return;
+        if (gameEngine == null || this.getPosition() == null) return;
 
-        Point nearestPrey = findNearestPrey(position.y, position.x);
+        Point nearestPrey = findNearestPrey(this.getPosition().y, this.getPosition().x);
         if (nearestPrey != null) {
             moveTo(nearestPrey);
         }
@@ -43,10 +43,10 @@ public abstract class Carnivore extends Animal {
     protected void handleArrival() {
         super.handleArrival();
 
-        Animal prey = gameEngine.getAnimalAt(position);
+        Animal prey = gameEngine.getAnimalAt(this.getPosition());
         if (prey instanceof Herbivore) {
             gameEngine.removeAnimal(prey);
-            hunger = Math.max(hunger - 60, 0);
+            this.setHunger(Math.max(this.getHunger() - 60, 0));
         }
     }
 }

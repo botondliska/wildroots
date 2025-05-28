@@ -9,15 +9,15 @@ public abstract class Herbivore extends Animal {
     public void onTick() {
         super.onTick();
 
-        if (hunger >= 50) {
+        if (this.getHunger() >= 50) {
             seekPlant();
         }
     }
 
     protected void seekPlant() {
-        if (gameEngine == null || position == null) return;
+        if (gameEngine == null || this.getPosition() == null) return;
 
-        Point plant = findNearestPlant(position.y, position.x);
+        Point plant = findNearestPlant(this.getPosition().y, this.getPosition().x);
         if (plant != null) {
             moveTo(plant);
         }
@@ -52,9 +52,9 @@ public abstract class Herbivore extends Animal {
     protected void handleArrival() {
         super.handleArrival();
 
-        Object obj = gameEngine.getGridObjectAt(position.y, position.x);
+        Object obj = gameEngine.getGridObjectAt(this.getPosition().y, this.getPosition().x);
         if (obj instanceof tiles.Bush || obj instanceof tiles.Tree) {
-            hunger = Math.max(hunger - 50, 0);
+            this.setHunger(Math.max(this.getHunger() - 50, 0));
         }
     }
 

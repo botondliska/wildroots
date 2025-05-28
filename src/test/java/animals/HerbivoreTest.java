@@ -3,7 +3,7 @@ package animals;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import java.awt.*;
+import java.awt.Point;
 import game.GameEngine;
 import tiles.Bush;
 
@@ -29,7 +29,7 @@ public class HerbivoreTest {
 
         koala.onTick();
 
-        assertEquals(koala.findNearestPlant(koala.getPosition().x,koala.getPosition().y), koala.target);
+        assertEquals(koala.findNearestPlant(koala.getPosition().x,koala.getPosition().y), koala.getTarget());
     }
 
     @Test

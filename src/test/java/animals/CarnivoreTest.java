@@ -3,7 +3,7 @@ package animals;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import java.awt.*;
+import java.awt.Point;
 import game.GameEngine;
 
 public class CarnivoreTest {
@@ -31,7 +31,7 @@ public class CarnivoreTest {
 
         lion.seekPrey();
 
-        assertEquals(new Point(6, 6), lion.target);
+        assertEquals(new Point(6, 6), lion.getTarget());
     }
 
     @Test
