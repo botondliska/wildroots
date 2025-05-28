@@ -40,6 +40,15 @@
                 </configuration>
             </plugin>
 
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.0.0-M5</version> <!-- Frissített verzió -->
+                <configuration>
+                    <useJUnitPlatform>true</useJUnitPlatform> <!-- Engedélyezi a JUnit 5 futtatását -->
+                </configuration>
+            </plugin>
+
             <!-- Futtatható JAR generálása -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
