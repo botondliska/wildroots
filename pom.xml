@@ -43,14 +43,14 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.2.5</version> <!-- Frissített verzió -->
+                <version>3.0.0</version> <!-- Frissített verzió -->
             </plugin>
 
             <!-- Futtatható JAR generálása -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
-                <version>3.0.0</version>
+                <version>3.3.0</version>
                 <configuration>
                     <archive>
                         <manifest>
