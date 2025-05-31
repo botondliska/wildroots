@@ -1,1 +1,5 @@
+animals\AnimalTest.class
+tiles\JeepTest.class
 game\GameEngineTest.class
+animals\HerbivoreTest.class
+animals\CarnivoreTest.class
