@@ -1,17 +1,14 @@
-image: maven:3-openjdk-17
+image: maven:3-openjdk-21
 
 stages:
   - build
   - test
   - deploy
 
-before_script:
-    - apt-get update && apt-get install -y openjdk-21-jdk && apt-get install -y maven
-
 build-job:
   stage: build
   script:
-    - mvn compile
+    - mvn install -DSkipTests
 
 unit-test-job:
   stage: test
@@ -21,4 +18,4 @@ unit-test-job:
 deploy-job:
   stage: deploy
   script:
-    - mvn install
+    - echo "Deploy"

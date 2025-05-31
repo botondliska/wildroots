@@ -1,37 +1,34 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
-         https://maven.apache.org/xsd/maven-4.0.0.xsd">
-
+                             http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.wildroots</groupId>
-    <artifactId>wildroots-game</artifactId>
+    <groupId>com.example</groupId>
+    <artifactId>wildroots</artifactId>
     <version>1.0-SNAPSHOT</version>
-
-    <name>WildRoots</name>
-    <description>Safari tycoon</description>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <exec.mainClass>game.WildRoots</exec.mainClass>
     </properties>
 
-    <!-- IDE JUnit támogatás -->
     <dependencies>
+        <!-- JUnit 5 -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>5.10.2</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 
     <build>
         <plugins>
-            <!-- Fordító plugin -->
+            <!-- Kompiláláshoz szükséges plugin -->
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.11.0</version>
                 <configuration>
@@ -40,26 +37,11 @@
                 </configuration>
             </plugin>
 
+            <!-- Tesztelés JUnit 5-tel -->
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.0.0</version> <!-- Frissített verzió -->
-            </plugin>
-
-            <!-- Futtatható JAR generálása -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-jar-plugin</artifactId>
-                <version>3.3.0</version>
-                <configuration>
-                    <archive>
-                        <manifest>
-                            <mainClass>WildRoots</mainClass>
-                        </manifest>
-                    </archive>
-                </configuration>
+                <version>3.2.5</version>
             </plugin>
         </plugins>
     </build>
-
 </project>
